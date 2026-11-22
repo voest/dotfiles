@@ -1,0 +1,4 @@
+prefer_context_namespace = true
+
+[skin]
+name = "catppuccin-mocha"
