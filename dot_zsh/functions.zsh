@@ -137,7 +137,7 @@ function kgapi() {
 
 kgsecd() {
   if (kubectl get secret $@ &>/dev/null); then
-    kubectl get secret $@ -o json | jq ".data|map_values(@base64d)"
+    kubectl get secret $@ -o json | jq ".data|map_values(@base64d)" | yq -P
   else
     echo "Secret not found: $@. Did you specify the correct namespace?" >> /dev/stderr
   fi
