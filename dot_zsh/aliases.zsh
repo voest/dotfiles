@@ -10,6 +10,9 @@ alias PGW="command watch pgrep -a"
 alias S='command sort'
 alias T='command tail -f'
 
+# trial
+alias kglset="kubectl get lset -o custom-columns='NAMESPACE:.metadata.namespace,NAME:.metadata.name,PARENT_NS:.spec.parentRef.namespace,PARENT:.spec.parentRef.name,HOSTNAMES:.spec.listeners[*].hostname,ACCEPTED:.status.conditions[?(@.type==\"Accepted\")].status,PROGRAMMED:.status.conditions[?(@.type==\"Programmed\")].status'"
+
 # general
 alias bc='command bc -l -q'
 alias cat='bat -p'
@@ -137,8 +140,8 @@ alias gbc='command git branch --contains=HEAD | cut -d" " -f2- | sed -z "$ s/\n$
 alias gbd-='command git branch -d @{-1}'
 alias gc-='command git checkout -'
 alias gcpp='command git cherry-pick'
-alias gdcan='GIT_PAGER="delta --features=no-line-numbers" gdca'
-alias gdn='GIT_PAGER="delta --features=no-line-numbers" gd'
+alias gdcan='gdca --no-ext-diff'
+alias gdn='gd --no-ext-diff'
 alias glc='command git log -1 --format=%s | sed -z "$ s/\n$//" | xc'
 alias glod='command git log --graph --pretty="%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%aN>%Creset"'
 alias glods='command git log --graph --pretty="%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%aN>%Creset" --date=short'
@@ -148,7 +151,7 @@ alias glolm='gstm | fzf | xargs git log --graph --pretty="%C(yellow)%h %C(cyan)%
 alias glols='command git log --graph --pretty="%C(yellow)%h %C(cyan)%G?%Creset %s%C(auto)%d%Creset %Cgreen(%cr) %C(bold blue)<%an>%Creset %GK" --stat'
 alias glow='command glow -l -p'
 alias gm-='command git merge @{-1}'
-alias gshn='GIT_PAGER="delta --features=no-line-numbers" gsh'
+alias gshn='gsh --no-ext-diff'
 alias gsl='command git shortlog'
 alias gstm="command git status --short | rg '^ M' | cut -f3- -d' '"
 
