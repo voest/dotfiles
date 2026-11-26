@@ -1,0 +1,51 @@
+onboarding = false
+
+[ui]
+tab_bar_position = "bottom"
+sidebar_collapsed_mode = "compact"
+prompt_new_tab_name = false
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "hostname" },
+  { type = "datetime", format = "%Y-%m-%d %H:%M:%S" },
+]
+tab_bar_right_separator = " │ "
+
+[ui.toast]
+delivery = "system"
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+[keys]
+# Tabs (keeps default prefix+... bindings alongside F-keys / arrows)
+new_tab = ["prefix+c", "f2"]
+previous_tab = ["prefix+p", "f3", "ctrl+left"]
+next_tab = ["prefix+n", "f4", "ctrl+right"]
+move_tab_previous = "ctrl+shift+left"
+move_tab_next = "ctrl+shift+right"
+rename_tab = ["prefix+shift+t", "f9", "shift+f9"]
+close_tab = ["prefix+shift+x", "shift+f6"]
+
+# Panes
+split_vertical = ["prefix+v", "ctrl+f2"]
+split_horizontal = ["prefix+minus", "shift+f2"]
+zoom = ["prefix+z", "shift+f11"]
+focus_pane_left = ["prefix+h", "alt+left"]
+focus_pane_right = ["prefix+l", "alt+right"]
+focus_pane_up = ["prefix+k", "alt+up"]
+focus_pane_down = ["prefix+j", "alt+down"]
+
+# Session / Workspace / Copy mode
+detach = ["prefix+q", "f6"]
+close_workspace = ["prefix+shift+d", "ctrl+f6"]
+rename_workspace = ["prefix+shift+w", "ctrl+f9"]
+copy_mode = ["prefix+[", "f7"]
+toggle_sidebar = ["prefix+b", "ctrl+/"]
+
+[[keys.command]]
+key = "ctrl+shift+/"
+type = "shell"
+description = "Toggle sidebar collapsed mode (compact/hidden)"
+command = '''f="${HERDR_CONFIG_PATH:-$HOME/.config/herdr/config.toml}"; if grep -q '^sidebar_collapsed_mode = "hidden"' "$f"; then sed -i 's/^sidebar_collapsed_mode = "hidden"/sidebar_collapsed_mode = "compact"/' "$f"; else sed -i 's/^sidebar_collapsed_mode = "compact"/sidebar_collapsed_mode = "hidden"/' "$f"; fi && "${HERDR_BIN_PATH:-herdr}" server reload-config'''
